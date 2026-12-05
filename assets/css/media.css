@@ -912,3 +912,9 @@ body.media-page[data-ad-qa="true"] .ttg-ad-slot,
 .media-page .hub-section .hub-preview-note { color:#fff; }
 .media-page .hub-section h2, .media-page .hub-faq summary { color:#fff; }
 .media-page .hub-section > .hub-text-link, .media-page .hub-actions .hub-text-link, .media-page .hub-platforms a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+
+/* Subtle section rhythm and shared social icons. */
+.media-page .hub-section:not(#watch) { border-top:1px solid rgba(255,255,255,.24); }
+.media-page #watch .hub-section-heading { margin-bottom:2.5rem; }
+.media-page .hub-social-links a { display:inline-flex; align-items:center; gap:.45rem; }
+.media-page .hub-social-links svg { width:1.1rem; height:1.1rem; flex:none; fill:currentColor; }

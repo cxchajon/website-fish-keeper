@@ -2,7 +2,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 const widths = [320,390,768,1024,1440,1920];
-const out = path.resolve('..','media-hub-review-refined');
+const out = path.resolve('..','media-hub-review-polished');
 fs.mkdirSync(out,{recursive:true});
 for (const width of widths) {
  test(`Media Hub responsive ${width}px`, async ({page}) => {
@@ -51,4 +51,30 @@ test('uses the same background gradient as the homepage', async ({ page }) => {
  await page.goto('/media.html', { waitUntil: 'domcontentloaded' });
  const media = await page.locator('body').evaluate(e => getComputedStyle(e).backgroundImage);
  expect(media).toBe(home);
+});
+
+test('social links reuse footer icons and preserve destinations', async ({ page }) => {
+ await page.route(/https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort());
+ await page.goto('/media.html', { waitUntil: 'domcontentloaded' });
+ const links = page.locator('.hub-social-links a');
+ const expected = [
+  ['YouTube', 'https://www.youtube.com/@FishKeepingLifeCo', '#yt'],
+  ['Instagram', 'https://www.instagram.com/FishKeepingLifeCo', '#ig'],
+  ['Facebook', 'https://www.facebook.com/fishkeepinglifeco', '#fb'],
+  ['TikTok', 'https://www.tiktok.com/@FishKeepingLifeCo', '#tk'],
+  ['X', 'https://x.com/fishkeepinglife', null]
+ ];
+ await expect(links).toHaveCount(expected.length);
+ for (let i=0; i<expected.length; i++) {
+  const link=links.nth(i); const [name,href,icon]=expected[i];
+  await expect(link).toHaveAccessibleName(name!);
+  await expect(link).toHaveAttribute('href',href!);
+  await expect(link.locator('svg')).toHaveAttribute('aria-hidden','true');
+  if (icon) await expect(link.locator('use')).toHaveAttribute('href',`/assets/sprite.socials.svg?v=1.3.5${icon}`);
+  else await expect(link.locator('svg path')).toHaveAttribute('d', /714\.163 519\.284/);
+  await link.focus(); await expect(link).toBeFocused();
+  expect(await link.evaluate(e => getComputedStyle(e).outlineStyle)).not.toBe('none');
+ }
+ await links.last().evaluate(e => (e as HTMLElement).blur());
+ await page.locator('.hub-social').screenshot({path:path.join(out,'section-social.png')});
 });
