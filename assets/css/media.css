@@ -926,3 +926,5 @@ body.media-page[data-ad-qa="true"] .ttg-ad-slot,
 /* Approved playlist covers and the transparent University book artwork. */
 .media-page .hub-playlist-art { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
 .media-page .hub-resource img[src="/assets/images/the-tank-guide-university.PNG"] { background:linear-gradient(135deg,#06345e,#07548a); object-fit:contain; }
+
+.media-page .hub-resource .hub-blogs-art { object-fit:contain; background:#0877b8; }
