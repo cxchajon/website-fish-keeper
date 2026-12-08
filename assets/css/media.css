@@ -855,16 +855,17 @@ body.media-page[data-ad-qa="true"] .ttg-ad-slot,
 /* Media Hub 2.0: page-scoped layout */
 .media-page { color:#eef3ff; }
 .media-page .hub-shell { width:min(1160px, calc(100% - 36px)); margin-inline:auto; }
-.media-page .hub-hero { background:linear-gradient(105deg,rgba(3,27,34,.96),rgba(7,49,56,.77)),url('/assets/media/community/IMG_9505.png') center 48%/cover; color:#fff; }
-.media-page .hub-hero-inner { padding:clamp(4.5rem,9vw,8rem) 0; }
+.media-page .hub-hero { background:linear-gradient(105deg,rgba(3,27,34,.91) 0%,rgba(3,27,34,.74) 37%,rgba(3,27,34,.20) 100%),url('/assets/img/media-hub-hero-fishkeepinglifeco.webp') center 58%/cover; color:#fff; }
+.media-page .hub-hero-inner { padding:1.35rem 0; }
+@media (min-width:561px) { .media-page .hub-hero-inner { padding:1rem 0; } }
 .media-page .hub-eyebrow { color:#08727a; font-size:.76rem; font-weight:800; letter-spacing:.14em; margin:0 0 .8rem; }
 .media-page .hub-hero .hub-eyebrow { color:#a8e9d8; }
-.media-page .hub-hero h1 { color:#fff; font-size:clamp(2.7rem,7vw,5.8rem); line-height:1.03; letter-spacing:-.045em; margin:0 0 1.2rem; }
-.media-page .hub-lead { color:#e4f4ef; font-size:clamp(1.05rem,1.6vw,1.3rem); max-width:45rem; line-height:1.65; }
-.media-page .hub-nav { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:2rem; }
+.media-page .hub-hero h1 { color:#fff; font-size:clamp(2.25rem,4.5vw,3.9rem); line-height:1.05; letter-spacing:-.045em; margin:0 0 .75rem; }
+.media-page .hub-lead { color:#e4f4ef; font-size:clamp(1.05rem,1.6vw,1.3rem); max-width:45rem; line-height:1.5; }
+.media-page .hub-nav { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
 .media-page .hub-nav a { border:1px solid #b5dbd1; border-radius:99px; color:#fff; padding:.65rem 1rem; text-decoration:none; font-weight:600; }
 .media-page .hub-nav a:hover { background:#fff; color:#123b40; }
-.media-page .hub-section { padding:clamp(3.5rem,6vw,5.5rem) 0; scroll-margin-top:5rem; }
+.media-page .hub-section { padding:clamp(3rem,5vw,4.5rem) 0; scroll-margin-top:5rem; }
 .media-page .hub-section h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.035em; line-height:1.13; color:#102f35; margin:0 0 1rem; }
 .media-page .hub-section p { line-height:1.65; }
 .media-page .hub-section-heading { max-width:50rem; margin-bottom:2rem; }
@@ -915,9 +916,12 @@ body.media-page[data-ad-qa="true"] .ttg-ad-slot,
 
 /* Subtle section rhythm and shared social icons. */
 .media-page .hub-section:not(#watch) { border-top:1px solid rgba(255,255,255,.24); }
-.media-page #watch .hub-section-heading { margin-bottom:2.5rem; }
+.media-page #watch { padding-top:clamp(1.75rem,3vw,2.75rem); }
+.media-page #watch .hub-section-heading { margin-bottom:1.75rem; }
 .media-page .hub-social-links a { display:inline-flex; align-items:center; gap:.45rem; }
 .media-page .hub-social-links svg { width:1.1rem; height:1.1rem; flex:none; fill:currentColor; }
+
+@media (max-width:560px) { .media-page .hub-hero { background-position:center center, 68% center; } }
 
 /* Approved playlist covers and the transparent University book artwork. */
 .media-page .hub-playlist-art { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
