@@ -56,7 +56,7 @@ test('uses the same background gradient as the homepage', async ({ page }) => {
 test('social links reuse footer icons and preserve destinations', async ({ page }) => {
  await page.route(/https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort());
  await page.goto('/media.html', { waitUntil: 'domcontentloaded' });
- const links = page.locator('.hub-social-links a');
+ const links = page.locator('.hub-follow-links a');
  const expected = [
   ['YouTube', 'https://www.youtube.com/@FishKeepingLifeCo', '#yt'],
   ['Instagram', 'https://www.instagram.com/FishKeepingLifeCo', '#ig'],
@@ -76,5 +76,5 @@ test('social links reuse footer icons and preserve destinations', async ({ page 
   expect(await link.evaluate(e => getComputedStyle(e).outlineStyle)).not.toBe('none');
  }
  await links.last().evaluate(e => (e as HTMLElement).blur());
- await page.locator('.hub-social').screenshot({path:path.join(out,'section-social.png')});
+ await page.locator('.hub-follow').screenshot({path:path.join(out,'section-social.png')});
 });
