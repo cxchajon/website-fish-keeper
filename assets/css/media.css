@@ -851,3 +851,80 @@ body.media-page[data-ad-qa="true"] .ttg-ad-slot,
   font-size: 0.85rem;
   color: var(--muted, rgba(0, 0, 0, 0.65));
 }
+
+/* Media Hub 2.0: page-scoped layout */
+.media-page { color:#eef3ff; }
+.media-page .hub-shell { width:min(1160px, calc(100% - 36px)); margin-inline:auto; }
+.media-page .hub-hero { background:linear-gradient(105deg,rgba(3,27,34,.91) 0%,rgba(3,27,34,.74) 37%,rgba(3,27,34,.20) 100%),url('/assets/img/media-hub-hero-fishkeepinglifeco.webp') center 58%/cover; color:#fff; }
+.media-page .hub-hero-inner { padding:1.35rem 0; }
+@media (min-width:561px) { .media-page .hub-hero-inner { padding:1rem 0; } }
+.media-page .hub-eyebrow { color:#08727a; font-size:.76rem; font-weight:800; letter-spacing:.14em; margin:0 0 .8rem; }
+.media-page .hub-hero .hub-eyebrow { color:#a8e9d8; }
+.media-page .hub-hero h1 { color:#fff; font-size:clamp(2.25rem,4.5vw,3.9rem); line-height:1.05; letter-spacing:-.045em; margin:0 0 .75rem; }
+.media-page .hub-lead { color:#e4f4ef; font-size:clamp(1.05rem,1.6vw,1.3rem); max-width:45rem; line-height:1.5; }
+.media-page .hub-nav { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.2rem; }
+.media-page .hub-nav a { border:1px solid #b5dbd1; border-radius:99px; color:#fff; padding:.65rem 1rem; text-decoration:none; font-weight:600; }
+.media-page .hub-nav a:hover { background:#fff; color:#123b40; }
+.media-page .hub-section { padding:clamp(3rem,5vw,4.5rem) 0; scroll-margin-top:5rem; }
+.media-page .hub-section h2 { font-size:clamp(2rem,4vw,3rem); letter-spacing:-.035em; line-height:1.13; color:#102f35; margin:0 0 1rem; }
+.media-page .hub-section p { line-height:1.65; }
+.media-page .hub-section-heading { max-width:50rem; margin-bottom:2rem; }
+.media-page .hub-preview-note { color:#53676a; font-size:.85rem; }
+.media-page .hub-playlist-grid, .media-page .hub-resource-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2rem; }
+.media-page .hub-playlist-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.media-page .hub-playlist, .media-page .hub-resource { display:flex; flex-direction:column; color:#172d31; background:#fff; border:1px solid #dbe7e4; border-radius:14px; overflow:hidden; text-decoration:none; box-shadow:0 6px 22px rgba(12,48,48,.06); transition:transform .18s,box-shadow .18s; }
+.media-page .hub-playlist:hover, .media-page .hub-resource:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(12,48,48,.14); }
+.media-page .hub-placeholder-art { aspect-ratio:16/9; background:linear-gradient(135deg,#0d343a,#22686a); color:#e1f2ec; display:flex; flex-direction:column; justify-content:space-between; padding:1.2rem; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+.media-page .hub-placeholder-art span:first-child { font-size:2.2rem; font-weight:800; opacity:.6; }
+.media-page .hub-card-body, .media-page .hub-resource > div { padding:1.35rem; }
+.media-page .hub-card-body h3, .media-page .hub-resource h3 { color:#143b3d; font-size:1.15rem; line-height:1.35; margin:0; }
+.media-page .hub-card-body p, .media-page .hub-resource p { font-size:.96rem; margin:.7rem 0 1rem; }
+.media-page .hub-card-link, .media-page .hub-resource span, .media-page .hub-text-link { color:#00646a; font-weight:700; text-decoration:none; }
+.media-page .hub-text-link { display:inline-block; margin-top:1.4rem; }
+.media-page .hub-resource img { width:100%; aspect-ratio:16/10; object-fit:cover; }
+.media-page .hub-podcast, .media-page .hub-community, .media-page .hub-shop { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,6vw,5rem); }
+.media-page .hub-podcast img, .media-page .hub-community img, .media-page .hub-shop img { display:block; width:100%; max-height:470px; object-fit:cover; border-radius:16px; }
+.media-page .hub-podcast img { max-width:390px; }
+.media-page .hub-actions { display:flex; flex-wrap:wrap; gap:1rem 1.5rem; align-items:center; }
+.media-page .hub-actions .hub-text-link { margin:0; }
+.media-page .hub-primary { display:inline-block; background:#075b60; color:#fff; padding:.85rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:700; }
+.media-page .hub-primary:hover { background:#073f43; }
+.media-page .hub-platforms { font-size:.93rem; }
+.media-page .hub-follow-links { display:flex; flex-wrap:wrap; gap:.7rem; }
+.media-page .hub-follow-links a { color:#16494c; border:1px solid #b9d1ca; border-radius:99px; padding:.65rem 1rem; text-decoration:none; font-weight:700; background:#fff; }
+.media-page .hub-faq-list { max-width:850px; }
+.media-page .hub-faq { border-bottom:1px solid #cbdcd7; padding:1rem 0; }
+.media-page .hub-faq summary { cursor:pointer; font-weight:700; color:#123b40; }
+.media-page .hub-section a:focus-visible, .media-page .hub-nav a:focus-visible, .media-page .hub-faq summary:focus-visible { outline:3px solid #ed9d2b; outline-offset:4px; }
+@media (max-width:800px) { .media-page .hub-playlist-grid, .media-page .hub-resource-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px) { .media-page .hub-playlist-grid, .media-page .hub-resource-grid, .media-page .hub-podcast, .media-page .hub-community, .media-page .hub-shop { grid-template-columns:1fr; } .media-page .hub-podcast img { max-width:280px; } }
+@media (prefers-reduced-motion:reduce) { .media-page .hub-playlist, .media-page .hub-resource { transition:none; } }
+.media-page.theme-light {
+  /* Matches the shared .page-background gradient used on the homepage. */
+  --page-bg: radial-gradient(1200px 800px at 75% -10%, #36c2cc 0%, rgba(54, 194, 204, 0) 60%),
+    radial-gradient(1200px 900px at -10% 120%, #0077c7 0%, rgba(0, 119, 199, 0) 60%),
+    linear-gradient(140deg, #0077c7 0%, #0b6ea6 40%, #0a4d87 100%);
+  background:var(--page-bg);
+  color:#eef3ff;
+}
+.media-page .hub-section p { color:#fff; }
+.media-page .hub-section .hub-card-body p, .media-page .hub-section .hub-resource p { color:#365155; }
+.media-page .hub-section .hub-eyebrow { color:#fff; }
+.media-page .hub-section .hub-preview-note { color:#fff; }
+.media-page .hub-section h2, .media-page .hub-faq summary { color:#fff; }
+.media-page .hub-section > .hub-text-link, .media-page .hub-actions .hub-text-link, .media-page .hub-platforms a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+
+/* Subtle section rhythm and shared social icons. */
+.media-page .hub-section:not(#watch) { border-top:1px solid rgba(255,255,255,.24); }
+.media-page #watch { padding-top:clamp(1.75rem,3vw,2.75rem); }
+.media-page #watch .hub-section-heading { margin-bottom:1.75rem; }
+.media-page .hub-follow-links a { display:inline-flex; align-items:center; gap:.45rem; }
+.media-page .hub-follow-links svg { width:1.1rem; height:1.1rem; flex:none; fill:currentColor; }
+
+@media (max-width:560px) { .media-page .hub-hero { background-position:center center, 68% center; } }
+
+/* Approved playlist covers and the transparent University book artwork. */
+.media-page .hub-playlist-art { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.media-page .hub-resource img[src="/assets/images/the-tank-guide-university.PNG"] { background:linear-gradient(135deg,#06345e,#07548a); object-fit:contain; }
+
+.media-page .hub-resource .hub-blogs-art { object-fit:contain; background:#0877b8; }

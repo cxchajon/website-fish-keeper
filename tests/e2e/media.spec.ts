@@ -1,42 +1,43 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Media hub embeds', () => {
-  test('featured video, community, and Aquarium Library content render', async ({ page }, testInfo) => {
-    await page.goto('/media.html');
+test('Media Hub playlists, community, and Aquarium Library render', async ({ page }) => {
+  await page.route(/https?:\/\/(?!localhost|127\.0\.0\.1)/, route => route.abort());
+  await page.goto('/media.html', { waitUntil: 'domcontentloaded' });
 
-    // Featured YouTube video: an embedded player plus an outbound title link.
-    const featured = page.locator('.featured-video');
-    await expect(featured.locator('.video-embed iframe')).toHaveAttribute('src', /^https:\/\/www\.youtube\.com\/embed\//);
-    await expect(featured.locator('.video-embed iframe')).toHaveAttribute('title', /\S+/);
-    const ytNowPlaying = featured.locator('.now-playing-title a');
-    await expect(ytNowPlaying).toHaveAttribute('target', '_blank');
-    await expect(ytNowPlaying).toHaveAttribute('rel', /noopener/);
-    await expect(ytNowPlaying).toHaveText(/\S+/);
+  const cards = page.locator('.hub-playlist');
+  const playlists = [
+    ['PLQFj5wxyaBPI', 'playlist-betta-species-spotlight.webp'],
+    ['PLD_q6NG2awWg', 'playlist-aquarium-care.webp'],
+    ['PLCOchVr1k1PQ', 'playlist-planted-aquariums.webp'],
+    ['PLKc-1E6kzN4onPUb_x9pKhKvJgpufGo4M', 'playlist-tank-guide-tools.webp'],
+  ];
+  await expect(cards).toHaveCount(4);
+  for (let i = 0; i < playlists.length; i++) {
+    await expect(cards.nth(i)).toHaveAttribute('href', `https://www.youtube.com/playlist?list=${playlists[i][0]}`);
+    const artwork = cards.nth(i).locator('img');
+    await expect(artwork).toHaveAttribute('src', `/assets/img/cards/${playlists[i][1]}`);
+    await artwork.scrollIntoViewIfNeeded();
+    await expect.poll(() => artwork.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('iframe[src*="youtube.com/embed/"]')).toHaveCount(0);
+  await expect(page.locator('#watch a[href="https://www.youtube.com/@FishKeepingLifeCo"]')).toBeVisible();
 
-    const channelLink = page.locator('.video-actions .yt-cta');
-    await expect(channelLink).toHaveAttribute('href', /youtube\.com\/@FishKeepingLifeCo/);
-    await expect(channelLink).toHaveAttribute('target', '_blank');
-    await expect(page.locator('.community-video-cta a')).toHaveAttribute('href', /\/pages\/community-video-picks\.html$/);
+  const community = page.locator('#connect');
+  const tank = community.locator('img');
+  await expect(tank).toHaveAttribute('alt', /.+/);
+  await tank.scrollIntoViewIfNeeded();
+  await expect.poll(() => tank.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  await expect(community.locator('a[href="/submit-your-tank.html"]')).toBeVisible();
+  await expect(community.locator('a[href="/community-tanks.html"]')).toBeVisible();
 
-    // Community: featured tank image and its calls to action.
-    const community = page.locator('#community');
-    const featuredTank = community.locator('.featured-tank-figure img');
-    await expect(featuredTank).toHaveAttribute('alt', /.+/);
-    await featuredTank.scrollIntoViewIfNeeded();
-    await expect.poll(() => featuredTank.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-    await expect(community.getByRole('link', { name: 'Submit your tank' })).toHaveAttribute('href', '/submit-your-tank.html');
-
-    // Aquarium Library: Blogs, University, Journal, and Podcast books, each with a loaded cover.
-    const books = page.locator('#aquarium-library .alib-book');
-    await expect(books).toHaveCount(4);
-    const hrefs = await books.evaluateAll((links) => links.map((link) => new URL(link.getAttribute('href') || '', 'https://thetankguide.com').pathname));
-    expect(hrefs).toEqual(['/blogs/', '/university/', '/journal.html', '/podcast/']);
-    for (let i = 0; i < 4; i += 1) {
-      const cover = books.nth(i).locator('img');
-      await cover.scrollIntoViewIfNeeded();
-      await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-    }
-
-    await page.locator('#aquarium-library').screenshot({ path: testInfo.outputPath('media-library.png') });
-  });
+  const resources = page.locator('#read .hub-resource');
+  await expect(resources).toHaveCount(3);
+  await expect(resources.nth(0).locator('img')).toHaveCSS('object-fit', 'contain');
+  await expect(resources.nth(1).locator('img')).toHaveCSS('object-fit', 'contain');
+  expect(await resources.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/blogs/', '/university/', '/journal.html']);
+  for (const cover of await resources.locator('img').all()) {
+    await cover.scrollIntoViewIfNeeded();
+    await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('#listen a[href="/podcast/"]')).toBeVisible();
 });

@@ -151,6 +151,9 @@ async function gotoAndVerify(page, route, theme) {
   const background = await page.evaluate(() => window.getComputedStyle(document.body).backgroundImage || '');
   if (theme === 'dark') {
     expect(background).toMatch(/rgb\(9, 20, 33|rgb\(10, 15, 24/);
+  } else if (theme === 'media') {
+    expect(background).toContain('radial-gradient(1200px 800px at 75% -10%');
+    expect(background).toContain('linear-gradient(140deg, rgb(0, 119, 199)');
   } else {
     expect(background).toMatch(/rgb\(14, 94, 139|rgb\(20, 119, 168/);
   }
@@ -161,7 +164,7 @@ async function gotoAndVerify(page, route, theme) {
 test('stocking, gear, and media share the nav layout', async ({ page }) => {
   await gotoAndVerify(page, '/stocking-advisor.html', 'dark');
   await gotoAndVerify(page, '/gear/', 'dark');
-  await gotoAndVerify(page, '/media.html', 'light');
+  await gotoAndVerify(page, '/media.html', 'media');
 });
 
 test('index page loads the shared bundle and renders the global nav once', async ({ page }) => {
