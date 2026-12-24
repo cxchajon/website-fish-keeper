@@ -82,13 +82,9 @@ async function htmlFiles(directory) {
 }
 
 // Journal pages may carry BlogPosting schema but use their own Journal breadcrumb.
-function isJournalPage(relativePath) {
-  const normalized = relativePath.split(path.sep).join('/');
-  return normalized === 'journal.html' || normalized.startsWith('journal/');
-}
-
-function isBlogArticle(html, relativePath) {
-  if (relativePath === 'blogs/index.html' || isJournalPage(relativePath)) return false;
+export function isBlogArticle(html, relativePath) {
+  const normalized = relativePath.replaceAll('\\', '/');
+  if (normalized === 'blogs/index.html' || normalized === 'journal.html' || normalized.startsWith('journal/')) return false;
   return html.includes('blog-breadcrumb') || html.includes('"BlogPosting"');
 }
 
