@@ -45,7 +45,8 @@ for (const file of htmlFiles(root)) {
     for (const attribute of markup.matchAll(/(?:^|\s)(src|srcset)\s*=\s*(["'])(.*?)\2/gi)) {
       const [, name, , value] = attribute;
       const candidates = name.toLowerCase() === 'srcset'
-        ? value.split(',').map((candidate) => candidate.trim().split(/\s+/, 1)[0])
+        ? value.replace(/data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+/gi, 'data:embedded')
+          .split(',').map((candidate) => candidate.trim().split(/\s+/, 1)[0])
         : [value.trim()];
 
       for (const candidate of candidates) {
