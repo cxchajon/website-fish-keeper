@@ -2,8 +2,14 @@ html:not(.is-magazine) .u-magazine { display: none !important; }
 html.is-magazine [class~="blogs-podcast-feature__button--spotify"] { color: #062f17; }
 html:not(.is-magazine) .u-category-head > div { display: contents; }
 html:not(.is-magazine) .u-topics { max-width: 100%; }
+@media (max-width: 640px) {
+  #site-nav { min-height: calc(56px + env(safe-area-inset-top, 0px)); }
+}
 
 html.is-magazine {
+  [class~="skip-link"]:not(:focus) { position: absolute; clip-path: inset(50%); }
+  .u-issue:not([data-position]):not(:first-child) { display: none; }
+  .u-article-panel:not([hidden]) { display: block; }
   :where(.u-magazine:not([hidden])) { display: revert; }
   #main-content { width: 100%; padding: 0; background: none; border: none; box-shadow: none; }
   .u-hero { border: 0; border-radius: 0; text-align: left; background-size: cover; }
@@ -65,7 +71,7 @@ html.is-magazine {
   .u-hero { max-width: 600px; margin: auto; padding: 15px 20px 17px; }
   .u-breadcrumb { font-size: .86rem; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
   .u-breadcrumb span { margin-left: 6px; opacity: .65; }
-  .u-publisher { color: var(--mint); font-size: .73rem; letter-spacing: .12em; font-weight: 800; margin: 0 0 7px; }
+  .u-hero .u-publisher { color: var(--mint); font-size: .73rem; letter-spacing: .12em; font-weight: 800; margin: 0 0 7px; }
   .u-hero h1 { font-size: clamp(1.95rem, 8.4vw, 2.8rem); color: #fff; line-height: 1.05; letter-spacing: -.045em; margin: 0 0 10px; }
   .u-hero .u-hero-summary { margin: 0; color: #e4f4ef; font-size: .95rem; line-height: 1.5; }
   .u-search { margin-top: 14px; }

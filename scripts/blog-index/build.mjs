@@ -119,14 +119,17 @@ if (page.includes(marker)) {
     </header>
 
     <div class="u-library">`);
-  page = page.replace('</head>', `  <link rel="stylesheet" href="/css/blog-magazine.css">
-  <script defer src="/js/blog-magazine.js"></script>
-</head>`);
 }
 page = page.replace(/placeholder="Search all \d+ articles"/, 'placeholder="Search all ' + articles.length + ' articles"');
 const heroMarkup = `  <link rel="preload" as="image" href="${hero[480]}" imagesrcset="${hero[480]} 1x, ${hero[780]} 2x" media="(max-width: 640px)" fetchpriority="high">`;
 page = page.replace(/  <link rel="preload" as="image" href="[^"]+hero-[^\n]+\n/g, '');
-page = page.replace('  <link rel="stylesheet" href="/css/blog-magazine.css">', heroMarkup + '\n  <link rel="stylesheet" href="/css/blog-magazine.css">');
+// Start fetching the enhancement before the large structured-data block.
+page = page.replace('  <link rel="stylesheet" href="/css/blog-magazine.css">\n', '')
+  .replace(/^  <script (?:defer )?src="\/js\/blog-magazine.js"><\/script>\n/m, '');
+page = page.replace('  <meta name="viewport" content="width=device-width, initial-scale=1" />', `  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/css/blog-magazine.css">
+${heroMarkup}
+  <script src="/js/blog-magazine.js"></script>`);
 const cssFile = 'css/blog-magazine.css';
 const css = await read(cssFile);
 const styles = css.replace(/\/\* Hero variants \*\/[\s\S]*?\/\* End hero variants \*\//, `/* Hero variants */
