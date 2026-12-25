@@ -1,0 +1,756 @@
+[
+  {
+    "id": "hard-water-vs-soft-water-aquarium-fish",
+    "category": "core-principles",
+    "title": "Hard Water vs. Soft Water: Does Your Livestock Actually Need Something Different?",
+    "summary": "\"Hard water\" and \"soft water\" fish exist, but many commercially raised fish are more adaptable than their care sheets imply. Learn which species genuinely need different water.",
+    "url": "/hard-water-vs-soft-water-aquarium-fish/",
+    "published": "2026-08-19",
+    "modified": "2026-08-19",
+    "artwork": "/assets/images/Two Waters, One Question.jpeg",
+    "alt": "Tetras and guppies in contrasting soft-water and hard-water aquariums",
+    "framing": {
+      "region": [
+        0.28,
+        0.42,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "how-to-raise-lower-aquarium-gh-kh-ph",
+    "category": "core-principles",
+    "title": "How to Raise or Lower GH, KH, and pH in Your Aquarium (Without Making Things Worse)",
+    "summary": "Ready to adjust your aquarium's GH, KH, or pH? Here's how each method actually works, what it changes (and doesn't), and how to avoid the most common mistakes.",
+    "url": "/how-to-raise-lower-aquarium-gh-kh-ph/",
+    "published": "2026-08-19",
+    "modified": "2026-08-19",
+    "artwork": "/assets/images/Preparing the Change.jpeg",
+    "alt": "Planted aquarium with prepared change water and mineral supplements",
+    "framing": {
+      "region": [
+        0,
+        0.36,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-gh-kh-ph-explained",
+    "category": "core-principles",
+    "title": "GH, KH & pH in Your Aquarium: What They Actually Tell You",
+    "summary": "GH, KH, and pH each tell you something different about your water. Understanding what they measure — and what they don't — matters more than chasing a specific number.",
+    "url": "/aquarium-gh-kh-ph-explained/",
+    "published": "2026-08-18",
+    "modified": "2026-08-18",
+    "artwork": "/assets/images/The Living Tank.jpeg",
+    "alt": "Planted living aquarium illustrating the relationship between GH, KH, and pH",
+    "framing": {
+      "region": [
+        0,
+        0.29,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "why-goldfish-are-misunderstood",
+    "category": "core-principles",
+    "title": "Why Goldfish Are the Most Misunderstood Fish in the Aquarium Hobby",
+    "summary": "A concise guide to common goldfish myths: why bowls fail, why the one-inch-per-gallon rule breaks down, how the nitrogen cycle affects resilience, and why goldfish need real space and filtration to thrive.",
+    "url": "/why-goldfish-are-misunderstood/",
+    "published": "2026-05-23",
+    "modified": "2026-05-23",
+    "artwork": "/assets/images/why-goldfish-are-misunderstood.jpeg",
+    "alt": "Goldfish in a properly sized filtered aquarium",
+    "framing": {
+      "region": [
+        0,
+        0.27,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-livestock-sourcing-comparison",
+    "category": "core-principles",
+    "title": "Online vs. In-Store Aquarium Sourcing: What Actually Matters",
+    "summary": "Compare online traceability vs in-store visibility. A neutral guide to managing transitions for fish, shrimp, snails, and plants.",
+    "url": "/aquarium-livestock-sourcing-comparison/",
+    "published": "2026-02-10",
+    "modified": "2026-02-10",
+    "artwork": "/assets/images/online-vs-in-store-aquarium-sourcing-hero.jpeg",
+    "alt": "Aquarium livestock sourcing comparison with online and in-store options",
+    "framing": {
+      "region": [
+        0.7,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "low-maintenance-fish-aquariums",
+    "category": "core-principles",
+    "title": "Low Maintenance Fish for Aquariums: Low Bioload, Not Tougher Fish",
+    "summary": "Low maintenance aquariums aren’t about tougher fish. Learn how bioload, tank size, and planning create stability—and why “hardy” is the wrong term for beginners.",
+    "url": "/low-maintenance-fish-aquariums/",
+    "published": "2025-12-27",
+    "modified": "2025-12-27",
+    "artwork": "/assets/images/low-bioload-fish-and-invertebrates-reference-grid.PNG",
+    "alt": "Freshwater aquarium scene with gentle lighting",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-filtration-for-beginners",
+    "category": "core-principles",
+    "title": "Aquarium Filtration for Beginners",
+    "summary": "Learn how filtration really works, why the nitrogen cycle matters, and avoid the filter cartridge conspiracy that crashes beginner tanks.",
+    "url": "/blogs/aquarium-filtration-for-beginners.html",
+    "published": "2025-11-23",
+    "modified": "2025-11-23",
+    "artwork": "/assets/images/thriving-community-tank-with-sponge-filtration.jpeg",
+    "alt": "Thriving aquarium with clear water showing proper filtration",
+    "status": "published"
+  },
+  {
+    "id": "betta-fish-in-a-community-tank",
+    "category": "core-principles",
+    "title": "Betta Fish in a Community Tank",
+    "summary": "Real-world lessons on keeping bettas peacefully in planted community tanks — and how balance makes them peaceful kings of the aquarium.",
+    "url": "/blogs/betta-fish-in-a-community-tank.html",
+    "published": "2025-10-10",
+    "modified": "2025-11-24",
+    "artwork": "/assets/blogs/betta-community-tank/originals/betta-community-tank-hero.jpg",
+    "alt": "Betta resting near a random flow nozzle in a planted tank",
+    "position": "pos-betta-head",
+    "status": "published"
+  },
+  {
+    "id": "nitrogen-cycle",
+    "category": "core-principles",
+    "title": "The Nitrogen Cycle for Beginners: My First Real Wall in Fishkeeping",
+    "summary": "A plain-English path from confusion to stable tanks — fishless vs fish-in, plants, seeding, and simple habits that work.",
+    "url": "/blogs/nitrogen-cycle/",
+    "published": "2025-10-01",
+    "modified": "2025-11-24",
+    "artwork": "/blogs/shared/img/nitrogen-cycle-diagram.PNG",
+    "alt": "Educational nitrogen cycle diagram showing fish waste turning into ammonia, nitrite, and nitrate, keeping aquariums safe.",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "neocaridina-shrimp-care",
+    "category": "topic-shrimp",
+    "title": "Neocaridina Shrimp Care: The Complete Guide to Neocaridina davidi (Cherry Shrimp)",
+    "summary": "A stability-first care framework for Neocaridina davidi covering water chemistry, molting support, acclimation, and long-term colony success.",
+    "url": "/neocaridina-shrimp-care/",
+    "published": "2026-02-14",
+    "modified": "2026-02-14",
+    "artwork": "https://thetankguide.com/assets/images/neocaridina-shrimp-care-guide-hero.jpeg",
+    "alt": "Neocaridina shrimp care guide",
+    "status": "published"
+  },
+  {
+    "id": "neocaridina-shrimp-diet-biofilm-guide",
+    "category": "topic-shrimp",
+    "title": "Neocaridina Shrimp Diet Guide: What They Really Eat (From Biofilm to Balanced Feeding)",
+    "summary": "A practical feeding framework for Neocaridina shrimp that prioritizes biofilm first, then layers targeted foods for growth, molts, and long-term colony health.",
+    "url": "/neocaridina-shrimp-diet-biofilm-guide/",
+    "published": "2026-02-11",
+    "modified": "2026-02-11",
+    "artwork": "/assets/images/neocaridina-shrimp-diet-guide-biofilm-balanced-feeding.jpeg",
+    "alt": "Neocaridina shrimp grazing in a planted freshwater aquarium",
+    "framing": {
+      "region": [
+        0,
+        0.43,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "buying-shrimp-online-process-guide",
+    "category": "topic-shrimp",
+    "title": "Buying Shrimp Online: A Documentation of the Process",
+    "summary": "A buyer-first walkthrough of preparing your tank, navigating shipping timelines, and prioritizing shrimp welfare from checkout to delivery.",
+    "url": "/buying-shrimp-online-process-guide/",
+    "published": "2026-02-05",
+    "modified": "2026-02-05",
+    "artwork": "/assets/images/buying-shrimp-online-process-guide-freshwater-aquarium.JPEG",
+    "alt": "Freshwater aquarium with shrimp exploring plants and hardscape.",
+    "framing": {
+      "region": [
+        0,
+        0.32,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "acclimating-shrimp-after-shipping-guide",
+    "category": "topic-shrimp",
+    "title": "How to Acclimate Shrimp After Shipping: Receiving and Early Adjustment",
+    "summary": "An experience-based guide to receiving shipped shrimp in winter, managing temperature shifts, using a gradual cup acclimation method, and observing the first 24 hours without rushing interventions.",
+    "url": "/acclimating-shrimp-after-shipping-guide/",
+    "published": "2026-01-29",
+    "modified": "2026-01-29",
+    "artwork": "/assets/images/acclimating-shrimp-after-shipping-bag-winter.JPEG",
+    "alt": "Shrimp in a shipping bag ready for acclimation",
+    "framing": {
+      "region": [
+        0,
+        0,
+        0.48,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "freshwater-aquarium-clean-up-crew-snail-welfare",
+    "category": "topic-shrimp",
+    "title": "Freshwater Aquarium Clean-Up Crew: A Guide to Snail Welfare & Balance",
+    "summary": "Stop treating snails as algae tools. Learn how to integrate snails into your aquarium ecosystem ethically, prevent shell erosion, and maintain long-term balance.",
+    "url": "/freshwater-aquarium-clean-up-crew-snail-welfare.html",
+    "published": "2026-01-15",
+    "modified": "2026-01-15",
+    "artwork": "/assets/images/freshwater-aquarium-clean-up-crew-snails-grazing-driftwood.PNG",
+    "alt": "Freshwater aquarium clean-up crew snails grazing driftwood",
+    "status": "published"
+  },
+  {
+    "id": "growing-houseplants-in-aquarium",
+    "category": "topic-planted",
+    "title": "Growing Houseplants in Your Aquarium: The Complete Guide",
+    "summary": "Learn why houseplants can grow with their roots in aquarium water, how they help use nitrate, and which species work best above freshwater aquariums.",
+    "url": "/growing-houseplants-in-aquarium/",
+    "published": "2026-07-29",
+    "modified": "2026-07-29",
+    "artwork": "/assets/images/growing-houseplants-in-aquarium-hero.jpeg",
+    "alt": "Houseplants growing above a freshwater aquarium with their roots in the water",
+    "framing": {
+      "region": [
+        0.48,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "best-houseplants-for-aquariums",
+    "category": "topic-planted",
+    "title": "Best Houseplants for Aquariums: Selection, Setup & Care",
+    "summary": "Discover the best houseplants for aquariums — pothos, Monstera, and more — plus how to add, mount, and care for them safely.",
+    "url": "/best-houseplants-for-aquariums/",
+    "published": "2026-07-29",
+    "modified": "2026-07-29",
+    "artwork": "/assets/images/best-houseplants-for-aquariums.jpeg",
+    "alt": "Houseplants growing above a freshwater aquarium with their roots extending into the water",
+    "framing": {
+      "region": [
+        0,
+        0.25,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "how-houseplants-grow-in-aquarium-water",
+    "category": "topic-planted",
+    "title": "How Houseplants Grow With Roots in Aquarium Water",
+    "summary": "The science behind growing pothos, Monstera, and other houseplants in aquarium water — oxygen, hydroponics, root adaptation, and realistic nitrate-reduction results.",
+    "url": "/how-houseplants-grow-in-aquarium-water/",
+    "published": "2026-07-29",
+    "modified": "2026-07-29",
+    "artwork": "/assets/images/houseplants-aquarium-water-hero-with-title.jpeg",
+    "alt": "Houseplants growing above an aquarium with roots extending into the water",
+    "framing": {
+      "region": [
+        0.36,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "beginner-carpeting-plants-low-tech",
+    "category": "topic-planted",
+    "title": "5 Best Beginner Carpeting Plants for Low-Tech Aquariums",
+    "summary": "Beginner-friendly carpeting plants for low-tech aquariums, including Dwarf Sagittaria, Pygmy Chain Sword, Marsilea hirsuta, Pearl Weed, and Cryptocoryne parva, plus tips for growing a carpet without injected CO₂.",
+    "url": "/beginner-carpeting-plants-low-tech/",
+    "published": "2026-06-15",
+    "modified": "2026-06-15",
+    "artwork": "/assets/images/5-best-beginner-carpeting-plants-low-tech-aquariums.jpeg",
+    "alt": "Low-tech aquarium carpeting plants arranged as beginner-friendly foreground options",
+    "framing": {
+      "region": [
+        0,
+        0.44,
+        1,
+        0.85
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-fertilizers-guide-liquid-root-tabs",
+    "category": "topic-planted",
+    "title": "Aquarium Fertilizers Explained: Liquid, Root Tabs, EI Dosing, and DIY Options",
+    "summary": "Master aquarium plant fertilizers by comparing liquid fertilizers, root tabs, EI dosing, and DIY options to support healthy planted tank growth.",
+    "url": "/aquarium-fertilizers-guide-liquid-root-tabs/",
+    "published": "2026-03-11",
+    "modified": "2026-03-11",
+    "artwork": "/assets/images/aquarium-fertilizers-explained-liquid-root-tabs-diy.jpeg",
+    "alt": "Aquarium fertilizers explained with liquid fertilizer, root tabs, and DIY planted tank dosing",
+    "framing": {
+      "region": [
+        0,
+        0.25,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "high-tech-vs-low-tech-planted-aquarium",
+    "category": "topic-planted",
+    "title": "High Tech vs. Low Tech Planted Aquariums: Which Setup is Right for You?",
+    "summary": "Compare high tech and low tech planted aquarium setups, including lighting, CO₂ injection, growth rate, cost, and maintenance needs.",
+    "url": "/high-tech-vs-low-tech-planted-aquarium/",
+    "published": "2026-03-10",
+    "modified": "2026-03-10",
+    "artwork": "/assets/images/planted-aquarium-high-tech-vs-low-tech-comparison.jpg",
+    "alt": "Side-by-side comparison of a low tech planted aquarium and a high tech planted aquarium with CO2 injection",
+    "framing": {
+      "region": [
+        0,
+        0.23,
+        1,
+        1
+      ],
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "planted-aquarium-substrate-guide-aquasoil-dirt",
+    "category": "topic-planted",
+    "title": "Aquarium Substrate Guide: From Aquasoil to DIY Dirt",
+    "summary": "A beginner-friendly guide to aquasoil, inert substrates, layered systems, lava rock structure, and DIY dirt methods for planted aquariums.",
+    "url": "/planted-aquarium-substrate-guide-aquasoil-dirt/",
+    "published": "2026-03-10",
+    "modified": "2026-03-10",
+    "artwork": "/assets/images/aquarium-substrate-guide-aquasoil-sand-diy-dirt-hero-image.jpeg",
+    "alt": "Aquarium substrate guide showing aquasoil, sand, and planted tank hardscape",
+    "framing": {
+      "region": [
+        0,
+        0.36,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "best-beginner-aquarium-plants",
+    "category": "topic-planted",
+    "title": "5 Best Beginner Aquarium Plants (That Actually Grow)",
+    "summary": "Start your tank right with the 5 best beginner aquarium plants like Anubias and Java Fern.",
+    "url": "/best-beginner-aquarium-plants/",
+    "published": "2026-02-26",
+    "modified": "2026-02-26",
+    "artwork": "/assets/images/best-beginner-aquarium-plants-hero.jpeg",
+    "alt": "Beginner aquarium plants including Anubias and Java Fern",
+    "framing": {
+      "region": [
+        0,
+        0.43,
+        1,
+        0.89
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "diy-sump-lessons-learned",
+    "category": "topic-diy",
+    "title": "DIY Sump Setup: Lessons Learned from a Hardware Failure",
+    "summary": "DIY sump troubleshooting, check valve issue, siphon break lesson, and real-world lessons learned.",
+    "url": "/diy-sump-lessons-learned.html",
+    "published": "2026-01-20",
+    "modified": "2026-01-20",
+    "artwork": "/assets/images/diy-aquarium-sump-check-valve-care-guide-sump-lesson-hero.png",
+    "alt": "DIY aquarium sump setup with check valve and return line used in lessons learned guide",
+    "framing": {
+      "region": [
+        0,
+        0.23,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "reduce-aquarium-nitrates-pothos-guide",
+    "category": "topic-diy",
+    "title": "How to Reduce Aquarium Nitrates: A DIY, Plant-Based Approach",
+    "summary": "A biology-first guide to reducing aquarium nitrates naturally using pothos as long-term biological nutrient export.",
+    "url": "/reduce-aquarium-nitrates-pothos-guide.html",
+    "published": "2026-01-20",
+    "modified": "2026-01-20",
+    "artwork": "/assets/images/pothos-aquarium-nitrate-scrubber-diy-sump.jpeg",
+    "alt": "Pothos roots filtering aquarium water in a DIY sump setup",
+    "status": "published"
+  },
+  {
+    "id": "diy-freshwater-sump-design-29-gallon",
+    "category": "topic-diy",
+    "title": "DIY Freshwater Sump Design: Building a 5-Gallon Sump for a 29-Gallon Aquarium",
+    "summary": "A real-world account of designing a 5-gallon sump for a 29-gallon planted aquarium—covering refugium integration, gravity-fed overflows, custom media stacks, and stability results inspired by saltwater systems.",
+    "url": "/diy-freshwater-sump-design-29-gallon/",
+    "published": "2026-01-15",
+    "modified": "2026-01-15",
+    "artwork": "/assets/images/diy-freshwater-5-gallon-sump-29-gallon-aquarium-refugium.JPEG",
+    "alt": "DIY freshwater sump and refugium setup beneath a 29-gallon aquarium",
+    "status": "published"
+  },
+  {
+    "id": "undergravel-filters-planted-tank-case-study",
+    "category": "topic-diy",
+    "title": "Rethinking Undergravel Filters: A Planted Aquarium Case Study",
+    "summary": "A documented 29-gallon planted aquarium case study examining undergravel flow, substrate nutrient movement, and a reverse undergravel refugium—focused on observation, not prescription.",
+    "url": "/undergravel-filters-planted-tank-case-study/",
+    "published": "2026-01-15",
+    "modified": "2026-01-15",
+    "artwork": "/assets/images/undergravel-filter-planted-tank-case-study-hero.jpeg",
+    "alt": "Undergravel filter case study planted aquarium with visible substrate flow",
+    "status": "published"
+  },
+  {
+    "id": "prevent-aquarium-hitchhikers",
+    "category": "topic-algae",
+    "title": "How to Prevent and Control Aquarium Hitchhikers Safely",
+    "summary": "Learn how to inspect and quarantine new plants, remove planaria, hydra, snails, and scuds safely, and understand treatment risks before adding any medication.",
+    "url": "/prevent-aquarium-hitchhikers/",
+    "published": "2026-09-21",
+    "modified": "2026-09-21",
+    "artwork": "/assets/images/prevent-aquarium-hitchhikers-hero.jpg",
+    "alt": "Hands inspecting a new Anubias plant with a magnifying glass over a white tray, with a lidded quarantine container nearby",
+    "framing": {
+      "region": [
+        0.46,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "dangerous-aquarium-hitchhikers",
+    "category": "topic-algae",
+    "title": "Which Aquarium Hitchhikers Are Actually Dangerous?",
+    "summary": "Not all aquarium bugs are harmful. Learn which aquarium hitchhikers—like hydra, planaria, leeches, and nymphs—are actually dangerous to fish and shrimp.",
+    "url": "/dangerous-aquarium-hitchhikers/",
+    "published": "2026-09-20",
+    "modified": "2026-09-20",
+    "artwork": "/assets/images/dangerous-aquarium-hitchhikers-hero.jpg",
+    "alt": "Hydra and a small flatworm in a planted freshwater aquarium with the article title overlaid",
+    "framing": {
+      "region": [
+        0.46,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-worms-and-bugs",
+    "category": "topic-algae",
+    "title": "Tiny White Worms and Bugs in Your Aquarium: What Are They, and Should You Worry?",
+    "summary": "Discover how to identify detritus worms, planaria, hydra, copepods, and other aquarium hitchhikers—and learn which ones deserve your attention.",
+    "url": "/aquarium-worms-and-bugs/",
+    "published": "2026-09-17",
+    "modified": "2026-09-17",
+    "artwork": "/assets/images/aquarium-worms-and-bugs-hero.jpg",
+    "alt": "Tiny white aquarium worms and a copepod on planted aquarium glass",
+    "framing": {
+      "region": [
+        0.46,
+        0,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "why-is-my-aquarium-cloudy",
+    "category": "topic-algae",
+    "title": "Why Is My Aquarium Cloudy? Diagnose White, Green & Brown Water",
+    "summary": "Cloudy aquarium water is a symptom, not a diagnosis. Use its color and timing to identify white, green, brown, or hazy water and choose the right fix.",
+    "url": "/why-is-my-aquarium-cloudy/",
+    "published": "2026-08-30",
+    "artwork": "/assets/images/why-is-my-aquarium-cloudy-hero.jpg",
+    "alt": "White, green, and brown cloudy aquarium water comparison",
+    "framing": {
+      "region": [
+        0,
+        0,
+        1,
+        0.76
+      ],
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-bacterial-bloom",
+    "category": "topic-algae",
+    "title": "What Is an Aquarium Bacterial Bloom? Causes, Duration & What to Do",
+    "summary": "An aquarium bacterial bloom is usually a temporary increase in suspended bacteria feeding on organic material. Learn what causes it, how long it lasts, and what to do.",
+    "url": "/aquarium-bacterial-bloom/",
+    "published": "2026-08-30",
+    "modified": "2026-08-30",
+    "artwork": "/assets/images/what-is-an-aquarium-bacterial-bloom-hero.jpg",
+    "alt": "Cloudy aquarium water caused by a bacterial bloom",
+    "framing": {
+      "region": [
+        0,
+        0,
+        1,
+        0.75
+      ],
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "green-aquarium-water",
+    "category": "topic-algae",
+    "title": "Why Is My Aquarium Water Green?",
+    "summary": "Green aquarium water is usually caused by microscopic suspended algae. Learn what triggers it, why standard fixes often fail, and how to clear it in the right order.",
+    "url": "/green-aquarium-water/",
+    "published": "2026-08-30",
+    "modified": "2026-10-13",
+    "artwork": "/assets/images/why-is-my-aquarium-water-green-hero.jpg",
+    "alt": "Green aquarium water caused by suspended algae",
+    "framing": {
+      "region": [
+        0,
+        0,
+        1,
+        0.74
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "brown-aquarium-water-tannins",
+    "category": "topic-algae",
+    "title": "Brown Aquarium Water and Tannins",
+    "summary": "Brown or amber aquarium water is usually caused by tannins from driftwood, botanicals, or leaves. Learn what tannins do, when they matter, and how to remove them if you want to.",
+    "url": "/brown-aquarium-water-tannins/",
+    "published": "2026-08-30",
+    "modified": "2026-08-30",
+    "artwork": "/assets/images/brown-aquarium-water-tannins-hero.jpg",
+    "alt": "Brown aquarium water colored by tannins",
+    "framing": {
+      "region": [
+        0,
+        0,
+        1,
+        0.72
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "sick-fish-ich-freshwater-disease-guide",
+    "category": "topic-algae",
+    "title": "How to Treat Ich and Freshwater Fish Diseases",
+    "summary": "Stability-first guidance for Ich and common freshwater illnesses—compassionate, system-wide care with humane decisions.",
+    "url": "/blogs/sick-fish-ich-freshwater-disease-guide/",
+    "published": "2026-01-03",
+    "modified": "2026-01-06",
+    "artwork": "/assets/images/freshwater-community-fish-ich-disease-symptoms.jpg",
+    "alt": "Freshwater community fish showing white spot symptoms of Ich disease",
+    "status": "published"
+  },
+  {
+    "id": "blackbeard",
+    "category": "topic-algae",
+    "title": "Beating Black Beard Algae: What Finally Worked",
+    "summary": "Spot-dosing, lighting, and flow tweaks that finally shut down stubborn BBA.",
+    "url": "/blogs/blackbeard/",
+    "published": "2025-10-14",
+    "modified": "2026-08-04",
+    "artwork": "/blogs/blackbeard/img/IMG_0935.jpeg",
+    "alt": "Black Beard Algae before treatment (full bloom)",
+    "status": "published"
+  },
+  {
+    "id": "aquarium-plants-remove-nitrates",
+    "category": "topic-algae",
+    "title": "How Aquarium Plants Remove Nitrates: A Science-Based Guide to Living Filtration",
+    "summary": "Learn how aquarium plants lower nitrates through nitrogen uptake, which species work best, and why trimming is required for real export.",
+    "url": "/aquarium-plants-remove-nitrates/",
+    "published": "2024-10-01",
+    "modified": "2024-10-01",
+    "artwork": "/assets/images/aquarium-plants-remove-nitrates-collage.jpeg",
+    "alt": "Aquarium plants remove nitrates collage",
+    "framing": {
+      "region": [
+        0,
+        0.24,
+        1,
+        1
+      ],
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquarium-heater-safety-temperature-controllers",
+    "category": "topic-product",
+    "title": "Aquarium Heater Safety: Why Temperature Controllers Matter",
+    "summary": "Why heater failures happen quietly, and how temperature controllers add the safety margin that protects your fish.",
+    "url": "/blogs/aquarium-heater-safety-temperature-controllers.html",
+    "published": "2025-12-24",
+    "modified": "2025-12-25",
+    "artwork": "/assets/images/inkbird-aquarium-temperature-controller-app-live-reading.png",
+    "alt": "Inkbird temperature controller app showing a live temperature reading",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "purigen",
+    "category": "topic-product",
+    "title": "Purigen: Polish Your Water Clarity",
+    "summary": "Showroom-level clarity with a simple placement and one honest “downside.”",
+    "url": "/blogs/purigen/",
+    "published": "2025-10-15",
+    "modified": "2026-08-04",
+    "artwork": "/blogs/purigen/img/IMG_9299.jpeg",
+    "alt": "Purigen sump placement thumbnail",
+    "status": "published"
+  },
+  {
+    "id": "first-year-of-fishkeepinglifeco",
+    "category": "topic-seasonal",
+    "title": "The First Year of FishKeepingLifeCo",
+    "summary": "One children's book turned into a year I never quite planned. Reflecting on the first year of FishKeepingLifeCo, the creation of The Tank Guide, the challenges of learning new skills on a phone, and the unexpected joy of building an aquarium platform.",
+    "url": "/first-year-of-fishkeepinglifeco/",
+    "published": "2026-10-24",
+    "modified": "2026-10-24",
+    "artwork": "/assets/images/First%20year%20hero.jpg",
+    "alt": "Person using a smartphone beside aquariums, with FishKeepingLifeCo books, journals, Tank Guide Life, and The Tank Guide projects shown in a glowing collage.",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "aquashella-2026-experience",
+    "category": "topic-seasonal",
+    "title": "Aquashella 2026: Why I Love This Hobby",
+    "summary": "Step inside Aquashella New Jersey 2026 for a firsthand look at fish, shrimp, aquascaping, aquarium gear, creators, competitions, reptiles, reef displays, and the community that makes the hobby special.",
+    "url": "/aquashella-2026-experience/",
+    "published": "2026-09-15",
+    "modified": "2026-09-15",
+    "artwork": "/assets/images/IMG_0522.jpeg",
+    "alt": "Collage of the Aquashella entrance, aquarium displays, and aquatic-themed attractions",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "cool-down-fish-tank",
+    "category": "topic-seasonal",
+    "title": "How to Keep Your Aquarium Safe During a Summer Heat Wave",
+    "summary": "A practical summer heat-wave aquarium guide covering safe cooling, dissolved oxygen, heat stress, surface agitation, fans, water changes, and emergency aeration during power outages.",
+    "url": "/cool-down-fish-tank/",
+    "published": "2026-07-13",
+    "modified": "2026-07-13",
+    "artwork": "/assets/images/keep-fish-tank-cool-during-heatwave.jpeg",
+    "alt": "Aquarium being kept cool and monitored during a summer heat wave",
+    "framing": {
+      "region": [
+        0,
+        0.28,
+        1,
+        1
+      ]
+    },
+    "status": "published"
+  },
+  {
+    "id": "fritz-plant-fest-2026",
+    "category": "topic-seasonal",
+    "title": "Plant Fest 2026 — A Different Side of the Aquarium Hobby",
+    "summary": "Reflections on Fitz’s Fish Ponds Plant Fest 2026, from koi ponds and aquatic plants to greenhouse systems, shrimp bowls, filtration, and the ecosystem principles shared with aquariums.",
+    "url": "/fritz-plant-fest-2026/",
+    "published": "2026-05-04",
+    "modified": "2026-05-04",
+    "artwork": "/assets/images/fritz-plant-fest-2026-hero.jpeg",
+    "alt": "Fitz's Fish Ponds Plant Fest 2026",
+    "framing": {
+      "contain": true
+    },
+    "status": "published"
+  },
+  {
+    "id": "holiday-gift-guide-aquarium-lovers",
+    "category": "topic-seasonal",
+    "title": "A Thoughtful Holiday Gift Guide for Aquarium Lovers: What to Buy (and What to Avoid)",
+    "summary": "Safe, thoughtful gifts that support the hobby—without stressing the keeper or the fish.",
+    "url": "/blog/holiday-gift-guide-aquarium-lovers.html",
+    "published": "2025-12-01",
+    "modified": "2025-12-01",
+    "artwork": "/assets/images/Best-Holiday-Aquarium-Gift.png",
+    "alt": "Wrapped holiday gift beside a freshwater aquarium",
+    "framing": {
+      "region": [
+        0,
+        0,
+        1,
+        0.85
+      ]
+    },
+    "status": "published"
+  }
+]
