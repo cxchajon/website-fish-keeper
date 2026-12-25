@@ -443,7 +443,10 @@
         const link = issue.querySelector('.u-cover');
         const image = issue.querySelector('img');
         const title = issue.querySelector('.card-title').textContent.trim();
-        link.setAttribute('aria-label', enabled ? title : 'Read: ' + title);
+        const printed = link.querySelector('.u-cover-title').textContent.trim();
+        const label = printed === title ? title : printed + ' — ' + title;
+        const masthead = link.querySelector('.u-masthead').textContent;
+        link.setAttribute('aria-label', enabled ? masthead + ' ' + label : 'Read: ' + title);
         if (!image.dataset.originalAlt) image.dataset.originalAlt = image.alt;
         image.alt = enabled && image.dataset.coverAlt ? image.dataset.coverAlt : image.dataset.originalAlt;
         if (!enabled) {

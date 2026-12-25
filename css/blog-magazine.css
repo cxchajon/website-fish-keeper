@@ -1,4 +1,5 @@
-.u-magazine { display: none; }
+html:not(.is-magazine) .u-magazine { display: none !important; }
+html.is-magazine [class~="blogs-podcast-feature__button--spotify"] { color: #062f17; }
 html:not(.is-magazine) .u-category-head > div { display: contents; }
 html:not(.is-magazine) .u-topics { max-width: 100%; }
 
