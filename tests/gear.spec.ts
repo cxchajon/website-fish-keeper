@@ -108,14 +108,14 @@ test('choosing a tank size updates the gear bundle', async ({ page }) => {
   await expect(page.locator('.tier-btn[data-tier="tier_55"]')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('.tier-btn[data-tier="tier_20"]')).toHaveAttribute('aria-selected', 'false');
   await expect(page.locator('#bundle-tier-name')).toHaveText('55 Gallon');
-  await expect(page.locator('#heater-spec')).toHaveText('300W adjustable');
+  await expect(page.locator('#heater-spec')).toBeEmpty();
   await expect(page.locator('#filter-spec')).toHaveText('300-400 GPH');
 });
 
 test('see alternatives toggles the alternatives panel', async ({ page }) => {
   await gotoGear(page);
-  const toggle = page.locator('.bundle-card__alts-toggle[data-alts="temp-controller"]');
-  const panel = page.locator('#temp-controller-alts');
+  const toggle = page.locator('.bundle-card__alts-toggle[data-alts="filter"]');
+  const panel = page.locator('#filter-alts');
   await expect(panel).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
@@ -142,4 +142,74 @@ test('quick answers accordion expands and collapses', async ({ page }) => {
   await trigger.dispatchEvent('click');
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(panel).toBeVisible();
+});
+
+for (const width of [390, 1280]) {
+  test(`heater guidance and equipment bundles at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoGear(page);
+    const buttons = page.locator('.tier-btn');
+    await expect(buttons).toHaveCount(6);
+    for (const button of await buttons.all()) {
+      await button.click();
+      await expect(button).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#heater-name')).toHaveText('No verified heater recommendation yet.');
+      await expect(page.locator('#heater-spec')).toBeEmpty();
+      await expect(page.locator('[data-category="heater"] a, [data-category="temp-controller"] a')).toHaveCount(0);
+      await expect(page.locator('#filter-amazon, #light-amazon')).toHaveCount(2);
+      for (const link of await page.locator('#filter-amazon, #light-amazon').all()) {
+        await expect(link).toHaveAttribute('href', /^https:\/\/(amzn\.to|www\.amazon\.com)\//);
+      }
+      const bundle = await page.evaluate(() => {
+        const site = window as any;
+        const result = site.buildTankBundle(site.currentSelectedTier);
+        return { heater: result.heater, alternatives: result.heaterAlts, light: result.light.title };
+      });
+      expect(bundle.heater).toBeNull();
+      expect(bundle.alternatives).toEqual([]);
+      await expect(page.locator('#light-name')).toHaveText(bundle.light);
+    }
+    await expect(page.locator('body')).not.toContainText(/Hygger 802|ITC-306|Hitop 300W|AQ136-500W|5 watts per gallon/i);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('heater FAQ matches the structured answer', async ({ page }) => {
+  await gotoGear(page);
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const faq = schemas.flatMap(text => JSON.parse(text)['@graph']).find(schema => schema['@type'] === 'FAQPage');
+  const question = faq.mainEntity.find((item: any) => item.name === 'What size heater do I need?');
+  await page.locator('[aria-controls="qa-heater"]').click();
+  await expect(page.locator('#qa-heater')).toHaveText(question.acceptedAnswer.text);
+  await expect(page.locator('#qa-heater')).toContainText('coldest room temperature');
+});
+
+test('priority survives CSV parsing and unreviewed products cannot enter either list', async ({ page }) => {
+  await page.route('**/data/gear_heaters.csv', route => route.fulfill({
+    body: 'category,title,amazon_url,bucket_key,priority\n' +
+      'heaters,Unreviewed rod,https://example.org/rod,g_20_40,1\n' +
+      'heaters,Unreviewed heater,https://example.org/heater,g_20_40,2'
+  }));
+  await gotoGear(page);
+  const result = await page.evaluate(() => {
+    const site = window as any;
+    const bucket = site.GEAR.heaters.buckets.find((b: any) => b.id === 'g_20_40');
+    const initial = bucket.options.length;
+    const presets = site.BUNDLE_TIERS.flatMap((tier: any) => tier.tankIds);
+    const empty = presets.every((id: string) => {
+      const tier = site.BUNDLE_TIERS.find((t: any) => t.tankIds.includes(id));
+      const bundle = site.buildTankBundle(tier.id);
+      return !bundle.heater && !bundle.heaterAlts.length;
+    });
+    bucket.options = site.ttgGearNormalized.get('heaters');
+    const bundle = site.buildTankBundle('tier_29');
+    const range = site.GEAR.lights.ranges.find((r: any) => r.id === 'l_24_36');
+    range.options.reverse();
+    const lights = site.buildTankBundle('tier_29');
+    return {
+      initial, empty, count: presets.length, heater: bundle.heater, alternatives: bundle.heaterAlts,
+      priority: lights.light.priority, duplicate: lights.lightAlts.includes(lights.light)
+    };
+  });
+  expect(result).toEqual({ initial: 0, empty: true, count: 11, heater: null, alternatives: [], priority: 1, duplicate: false });
 });

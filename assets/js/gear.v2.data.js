@@ -98,16 +98,7 @@ const FOOD_INTRO =
   "Feed small amounts 1–2× daily; aim for all food to be eaten within ~1–2 minutes. Rotate staples with protein treats and bottom-feeder wafers as appropriate. Reduce feeding when cycling or if ammonia/nitrite appear.";
 
 const TIPS = {
-  heaters: [
-    "Choose a heater whose printed range starts at (or just above) your tank size. Example: for a 40-gallon tank, prefer 40–60 gal over 20–40. Bonus safety: pair your heater with a controller (see the Inkbird add-on above). Remember to account for tank height, substrate thickness, and whether the heater has a water level mark — most are not fully submersible.",
-    '',
-    '• <strong>5–10 Gallons —</strong> For 5–10 gal, target 25–50W. Place near gentle flow for even heat.',
-    '• <strong>10–20 Gallons —</strong> For 10–20 gal, aim for 50–100W.',
-    '• <strong>20–40 Gallons —</strong> For 20–40 gal tanks, aim for 100–200W. See the Heater tip for placement and safety guidance.',
-    '• <strong>40–55 Gallons —</strong> For 40–55 gal tanks, aim for roughly 200–300W total. Consider using dual heaters for redundancy and more even heating.',
-    '• <strong>55–75 Gallons —</strong> For 55–75 gal tanks, plan on ~300–500W total. Splitting wattage across two heaters improves coverage and safety.',
-    '• <strong>75–125 Gallons —</strong> For 75–125 gal tanks, aim for 500–800W total heating power. Use multiple heaters for balanced temperature and redundancy.'
-  ].join('<br>'),
+  heaters: "Aquarium heater sizing depends on your tank’s size and shape, the water temperature you want, the coldest room temperature and whether your tank has a cover. Watts per gallon is only a rough starting point and can lead to the wrong size heater. Check the manufacturer’s sizing guide for your conditions and avoid oversizing your heater. Follow the installation instructions and check the water with a separate thermometer.",
   filters: [
     'Oversize your filter. A 40–60 gal filter on a 40-gal tank keeps water clearer. Keep biomedia; replace only mechanical floss.',
     '',
@@ -160,44 +151,15 @@ TIPS[EXTRAS_TIP_KEY] = 'Use microfiber towels and paper towels for drips. Avoid 
 TIPS.stands_55_75_info =
   'A filled 55-gallon tank can weigh over 600 lbs; a 75-gallon can exceed 900 lbs. Choose a stand whose capacity is greater than the full tank weight, match the footprint exactly, and confirm the stand is level before filling.';
 
-const HEATER_RANGE_META = new Map([
-  [
-    "g_5_10",
-    {
-      label: "Recommended Heaters for 5–10 Gallons",
-      tip: ""
-    }
-  ],
-  ["g_10_20", { label: "Recommended Heaters for 10–20 Gallons", tip: "" }],
-  [
-    "g_20_40",
-    {
-      label: "Recommended Heaters for 20–40 Gallons",
-      tip: ""
-    }
-  ],
-  [
-    "g_40_55",
-    {
-      label: "Recommended Heaters for 40–55 Gallons",
-      tip: ""
-    }
-  ],
-  [
-    "g_55_75",
-    {
-      label: "Recommended Heaters for 55–75 Gallons",
-      tip: ""
-    }
-  ],
-  [
-    "g_75_125",
-    {
-      label: "Recommended Heaters for 75–125 Gallons",
-      tip: ""
-    }
-  ]
-]);
+// Only independently reviewed products may enter the guide. Each approval must
+// identify the exact listing and tank range. CSV priority alone cannot approve a heater.
+const APPROVED_HEATERS = [];
+
+function isApprovedHeater(item, rangeId) {
+  return Boolean(item?.title && item.href && APPROVED_HEATERS.some(approved =>
+    approved.rangeId === rangeId && approved.title === item.title && approved.href === item.href
+  ));
+}
 
 const FILTER_RANGE_META = new Map([
   [
@@ -279,15 +241,6 @@ const LIGHT_RANGE_META = new Map([
   ["l_36_48", { label: "Recommended Lights for 36–48 inch Tanks", tip: "For 36–48 inch tanks, choose lights with adjustable brackets or a slight overhang. Longer tanks may benefit from dual fixtures or higher wattage to maintain even brightness and plant growth." }],
   ["l_48_55", { label: "Recommended Lights for 48–55 inch Tanks", tip: "For 48–55 inch tanks, look for extendable arms or brackets to cover the full span. Consider pairing fixtures or upgrading output for dense planting." }]
 ]);
-
-const HEATERS_ADDON = {
-  enabled: true,
-  eyebrow: 'Recommended add-on',
-  title:
-    'Inkbird ITC-306A WiFi Temperature Controller, Wi-Fi Aquarium Thermostat Heater Controller 120V~1200W Temperature Control with Two Probes only for Heater Aquarium Breeding Reptiles Hatching.',
-  notes: '',
-  amazonUrl: 'https://amzn.to/46QJSd3'
-};
 
 const WATER_TREATMENT_TIPS = new Map([
   [
@@ -1021,6 +974,7 @@ function normalizeRow(row, fallbackCategory) {
   }
 
   const normalized = {
+    priority: toNumberOrBlank(get("priority")),
     id,
     label,
     title,
@@ -1117,6 +1071,7 @@ function normalizeRow(row, fallbackCategory) {
 
 function ensureOptionDefaults(item, index, fallbackCategory, fallbackKey) {
   const option = {
+    priority: item.priority,
     label: item.label || "",
     title: item.title || "",
     notes: item.notes || "",
@@ -1195,56 +1150,25 @@ function buildRange(collection, metaMap, items, category) {
 
 function buildHeaterBuckets(items = []) {
   const bucketStore = new Map();
-
-  items.forEach((item) => {
-    const rawKey = item.bucketKey || item.rangeId || '';
-    const key = normalizeHeaterBucketKey(rawKey);
-    if (!key) return;
-    if (!bucketStore.has(key)) {
-      const sortValue = Number.isFinite(item.bucketSort) ? Number(item.bucketSort) : '';
-      bucketStore.set(key, {
-        id: key,
-        label: (item.bucketLabel || '').trim(),
-        sort: sortValue,
-        options: []
-      });
-    }
-    const bucket = bucketStore.get(key);
-    if (!bucket.label && item.bucketLabel) {
-      bucket.label = item.bucketLabel;
-    }
-    if (!Number.isFinite(bucket.sort)) {
-      const numericSort = Number(item.bucketSort);
-      if (Number.isFinite(numericSort)) {
-        bucket.sort = numericSort;
-      }
-    }
-    bucket.options.push(ensureOptionDefaults(item, bucket.options.length, 'heaters', key));
+  items.forEach(item => {
+    const key = normalizeHeaterBucketKey(item.bucketKey || item.rangeId);
+    if (!bucketStore.has(key)) bucketStore.set(key, []);
+    const options = bucketStore.get(key);
+    options.push(ensureOptionDefaults(item, options.length, 'heaters', key));
   });
 
   const orderedBuckets = RANGES_HEATERS.map((bucket) => {
     const key = normalizeHeaterBucketKey(bucket.id);
-    const stored = bucketStore.get(key);
-    const meta = HEATER_RANGE_META.get(bucket.id) || {};
-    const label = stored?.label || bucket.label || meta.label || '';
-    const sortValue = Number.isFinite(stored?.sort)
-      ? stored.sort
-      : Number.isFinite(bucket.sort)
-        ? bucket.sort
-        : Number.isFinite(meta.sort)
-          ? meta.sort
-          : undefined;
-    const options = stored ? stored.options : [];
+    const options = (bucketStore.get(key) || []).filter(item => isApprovedHeater(item, bucket.id));
     return {
       id: bucket.id,
-      label,
-      rangeLabel: meta.label || label,
-      tip: meta.tip || '',
+      label: bucket.label,
+      rangeLabel: bucket.label,
       options,
       minGallons: bucket.min,
       maxGallons: bucket.max,
-      sort: Number.isFinite(sortValue) ? sortValue : bucket.sort || 0,
-      placeholder: options.length ? '' : 'Links coming soon.'
+      sort: bucket.sort,
+      placeholder: options.length ? '' : 'No verified heater recommendation yet. Check the manufacturer’s sizing guide for your conditions.'
     };
   });
 
@@ -1795,7 +1719,9 @@ function buildGear(normalized, standsItems = []) {
   const waterTreatments = getItemsByCategory(normalized, 'water_treatments');
   const food = getItemsByCategory(normalized, 'food');
   const airSource = getItemsByCategory(normalized, 'air');
-  const maintenanceSource = getItemsByCategory(normalized, 'maintenance_tools');
+  // The controller listing also appears in Testing & Monitoring. No pairing is verified.
+  const maintenanceSource = getItemsByCategory(normalized, 'maintenance_tools')
+    .filter(item => !/\bITC-306A\b/i.test(item.title));
   const maintenance = [];
   const airItems = Array.isArray(airSource) ? [...airSource] : [];
   const airItemKeys = new Set(
@@ -1842,8 +1768,7 @@ function buildGear(normalized, standsItems = []) {
   const gear = {
     heaters: {
       match: 'gallons',
-      buckets: buildHeaterBuckets(heaters),
-      addon: { ...HEATERS_ADDON }
+      buckets: buildHeaterBuckets(heaters)
     },
     filters: {
       match: 'gallons',
@@ -1954,7 +1879,6 @@ const BUNDLE_TIERS = [
     tankIds: ['5g', '10g'],
     gallonRange: 'g_5_10',
     lightRanges: ['l_12_18', 'l_18_24'],
-    heaterSpec: '25-50W adjustable',
     filterSpec: '50-100 GPH'
   },
   {
@@ -1963,7 +1887,6 @@ const BUNDLE_TIERS = [
     tankIds: ['15g', '20h', '20l'],
     gallonRange: 'g_10_20',
     lightRanges: ['l_18_24', 'l_24_36'],
-    heaterSpec: '100W adjustable',
     filterSpec: '100-200 GPH'
   },
   {
@@ -1972,7 +1895,6 @@ const BUNDLE_TIERS = [
     tankIds: ['29g'],
     gallonRange: 'g_20_40',
     lightRanges: ['l_24_36'],
-    heaterSpec: '150W adjustable',
     filterSpec: '150-250 GPH'
   },
   {
@@ -1981,7 +1903,6 @@ const BUNDLE_TIERS = [
     tankIds: ['40b'],
     gallonRange: 'g_40_55',
     lightRanges: ['l_36_48'],
-    heaterSpec: '200W adjustable',
     filterSpec: '200-300 GPH'
   },
   {
@@ -1990,7 +1911,6 @@ const BUNDLE_TIERS = [
     tankIds: ['55g'],
     gallonRange: 'g_55_75',
     lightRanges: ['l_48_55'],
-    heaterSpec: '300W adjustable',
     filterSpec: '300-400 GPH'
   },
   {
@@ -1999,79 +1919,36 @@ const BUNDLE_TIERS = [
     tankIds: ['75g', '90g', '125g'],
     gallonRange: 'g_75_125',
     lightRanges: ['l_48_55'],
-    heaterSpec: '400-500W total',
     filterSpec: '400-600 GPH'
   }
 ];
 
-function getPrimaryProduct(gear, category, rangeKey) {
-  if (!gear) return null;
-
-  let items = [];
-  if (category === 'heaters' && gear.heaters?.buckets) {
-    const bucket = gear.heaters.buckets.find(b => b.id === rangeKey);
-    items = bucket?.options || [];
-  } else if (category === 'filters' && gear.filters?.buckets) {
-    const bucket = gear.filters.buckets.find(b => b.id === rangeKey);
-    items = bucket?.options || [];
-  } else if (category === 'lights' && gear.lights?.ranges) {
-    const ranges = Array.isArray(rangeKey) ? rangeKey : [rangeKey];
-    console.log('[Lights] Looking for ranges:', ranges);
-    console.log('[Lights] Available ranges:', gear.lights.ranges.map(r => ({ id: r.id, count: r.options?.length || 0 })));
-    for (const rk of ranges) {
-      // Normalize the range key to match the format used in lights data (hyphens)
-      const normalizedRk = normalizeLightRangeId(rk);
-      console.log(`[Lights] Normalized '${rk}' to '${normalizedRk}'`);
-      const range = gear.lights.ranges.find(r => r.id === normalizedRk);
-      if (range?.options?.length) {
-        console.log(`[Lights] Found range '${normalizedRk}' with ${range.options.length} options`);
-        items = range.options;
-        break;
-      }
-    }
-    if (items.length === 0) {
-      console.warn('[Lights] No products found for ranges:', ranges);
-    }
-  } else if (category === 'air' && gear.air?.options) {
-    items = gear.air.options;
+function getBundleProducts(gear, category, rangeKey) {
+  if (category === 'heaters') {
+    const bucket = gear.heaters?.buckets?.find(b => b.id === rangeKey);
+    return (bucket?.options || []).filter(item => isApprovedHeater(item, rangeKey));
   }
-
-  // Find priority 1 item, or first item
-  const primary = items.find(item => item.priority === 1 || item.priority === '1');
-  return primary || items[0] || null;
+  if (category === 'filters') {
+    return gear.filters?.buckets?.find(b => b.id === rangeKey)?.options || [];
+  }
+  if (category === 'lights') {
+    const ranges = Array.isArray(rangeKey) ? rangeKey : [rangeKey];
+    for (const key of ranges) {
+      const range = gear.lights?.ranges?.find(r => r.id === normalizeLightRangeId(key));
+      if (range?.options?.length) return range.options;
+    }
+  }
+  return category === 'air' ? gear.air?.options || [] : [];
 }
 
-function getAlternativeProducts(gear, category, rangeKey) {
-  if (!gear) return [];
-
-  let items = [];
-  if (category === 'heaters' && gear.heaters?.buckets) {
-    const bucket = gear.heaters.buckets.find(b => b.id === rangeKey);
-    items = bucket?.options || [];
-  } else if (category === 'filters' && gear.filters?.buckets) {
-    const bucket = gear.filters.buckets.find(b => b.id === rangeKey);
-    items = bucket?.options || [];
-  } else if (category === 'lights' && gear.lights?.ranges) {
-    const ranges = Array.isArray(rangeKey) ? rangeKey : [rangeKey];
-    for (const rk of ranges) {
-      // Normalize the range key to match the format used in lights data (hyphens)
-      const normalizedRk = normalizeLightRangeId(rk);
-      const range = gear.lights.ranges.find(r => r.id === normalizedRk);
-      if (range?.options?.length) {
-        items = range.options;
-        break;
-      }
-    }
-  } else if (category === 'air' && gear.air?.options) {
-    items = gear.air.options;
-  }
-
-  // Return items with priority > 1 or all except the first
-  const alternatives = items.filter(item => {
-    const priority = Number(item.priority);
-    return priority > 1 || (!item.priority && items.indexOf(item) > 0);
-  });
-  return alternatives;
+function selectBundleProducts(gear, category, rangeKey) {
+  const items = getBundleProducts(gear, category, rangeKey);
+  const primary = items.find(item => Number(item.priority) === 1)
+    || (category === 'heaters' ? null : items[0] || null);
+  const alternatives = primary ? items.filter(item =>
+    item !== primary && (Number(item.priority) > 1 || (category !== 'heaters' && !item.priority))
+  ) : [];
+  return { primary, alternatives };
 }
 
 function getStaticProduct(productId) {
@@ -2112,16 +1989,19 @@ function buildTankBundleForGear(tierId, gear) {
   const tier = BUNDLE_TIERS.find(t => t.id === tierId);
   if (!tier || !gear) return null;
 
+  const heaters = selectBundleProducts(gear, 'heaters', tier.gallonRange);
+  const filters = selectBundleProducts(gear, 'filters', tier.gallonRange);
+  const lights = selectBundleProducts(gear, 'lights', tier.lightRanges);
   return {
-    tier: tier,
-    heater: getPrimaryProduct(gear, 'heaters', tier.gallonRange),
-    heaterAlts: getAlternativeProducts(gear, 'heaters', tier.gallonRange),
-    filter: getPrimaryProduct(gear, 'filters', tier.gallonRange),
-    filterAlts: getAlternativeProducts(gear, 'filters', tier.gallonRange),
-    light: getPrimaryProduct(gear, 'lights', tier.lightRanges),
-    lightAlts: getAlternativeProducts(gear, 'lights', tier.lightRanges),
+    tier,
+    heater: heaters.primary,
+    heaterAlts: heaters.alternatives,
+    filter: filters.primary,
+    filterAlts: filters.alternatives,
+    light: lights.primary,
+    lightAlts: lights.alternatives,
     testKit: getStaticProduct('api_master_kit'),
-    airBackup: getPrimaryProduct(gear, 'air', null),
+    airBackup: selectBundleProducts(gear, 'air', null).primary,
     extras: getExtrasBundle(gear)
   };
 }
