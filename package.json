@@ -6,6 +6,8 @@
   "scripts": {
     "sync:blog-breadcrumbs": "node scripts/sync-blog-breadcrumbs.mjs",
     "audit:blog-breadcrumbs": "node scripts/sync-blog-breadcrumbs.mjs --check",
+    "build:blogs": "node scripts/blog-index/build.mjs",
+    "audit:blogs": "node scripts/blog-index/build.mjs --check",
     "build:desktop-layer": "node scripts/build-desktop-layer.mjs",
     "bump:bundle-cache": "node scripts/bump-bundle-cache.mjs",
     "lint:css": "stylelint '**/*.css'",
@@ -21,7 +23,7 @@
     "check:confirmation-email": "npm --prefix cloudflare-workers/ttg-confirmation-email run check:config",
     "test:upload-authorizer": "npm --prefix cloudflare-workers/ttg-upload-authorizer run test",
     "check:upload-authorizer": "npm --prefix cloudflare-workers/ttg-upload-authorizer run check:config",
-    "test": "npm run test:unit && npm run guard:private-research && npm run guard:live && npm run guard:blog-ads && npm run audit:blog-breadcrumbs && npm run audit:images && playwright test --grep-invert @consent-eu",
+    "test": "npm run test:unit && npm run guard:private-research && npm run guard:live && npm run guard:blog-ads && npm run audit:blog-breadcrumbs && npm run audit:images && npm run audit:blogs && playwright test --grep-invert @consent-eu",
     "test:stocking:extended": "node stocking-tests-extended/runner/index.js",
     "test:e2e": "playwright test --config=playwright.e2e.config.ts",
     "test:e2e:stocking-gate": "playwright test --config=playwright.stocking-gate.config.ts",

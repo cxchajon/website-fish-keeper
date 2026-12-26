@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,7 +30,8 @@ function checkReference(value, file, source, offset, attribute) {
     ? resolve(root, `.${decodedUrl}`)
     : resolve(dirname(file), decodedUrl);
 
-  if (!asset.startsWith(`${root}/`) || !existsSync(asset) || !statSync(asset).isFile()) {
+  const localPath = relative(root, asset);
+  if (isAbsolute(localPath) || localPath === '..' || localPath.startsWith('..' + sep) || !existsSync(asset) || !statSync(asset).isFile()) {
     failures.push(`${relative(root, file)}:${lineNumber(source, offset)} ${attribute}="${value}"`);
   }
 }
@@ -44,7 +45,8 @@ for (const file of htmlFiles(root)) {
     for (const attribute of markup.matchAll(/(?:^|\s)(src|srcset)\s*=\s*(["'])(.*?)\2/gi)) {
       const [, name, , value] = attribute;
       const candidates = name.toLowerCase() === 'srcset'
-        ? value.split(',').map((candidate) => candidate.trim().split(/\s+/, 1)[0])
+        ? value.replace(/data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+/gi, 'data:embedded')
+          .split(',').map((candidate) => candidate.trim().split(/\s+/, 1)[0])
         : [value.trim()];
 
       for (const candidate of candidates) {
