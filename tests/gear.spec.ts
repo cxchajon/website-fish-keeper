@@ -144,16 +144,69 @@ test('quick answers accordion expands and collapses', async ({ page }) => {
   await expect(panel).toBeVisible();
 });
 
-for (const width of [390, 1280]) {
+// Production bundle order captured on December 27, 2026. Each pair is a title and its link.
+const productionFilters: Record<string, string[][]> = {
+  tier_5_10: [
+    ["Pawfly Aquarium Nano Bio Sponge Filter Quiet Betta Fry Shrimp and Small Fish Foam Filter for Tiny Fish Tank up to 10 Gallon", 'https://amzn.to/3IXHtns'],
+    ["hygger Aquarium Double Sponge Filter, Comes with 2 Spare Sponges (S)", 'https://amzn.to/46Qxf0a'],
+    ["AC30 Power Filter, 10–30 US Gal / 38–114 L – Fluval USA (fluvalaquatics.com)", 'https://amzn.to/4pXb0hE'],
+  ],
+  tier_20: [
+    ["AC30 Power Filter, 10–30 US Gal / 38–114 L – Fluval USA (fluvalaquatics.com)", 'https://amzn.to/4n9MXK9'],
+    ["hygger Aquarium Double Sponge Filter for Fresh Water and Salt-Water Fish Tank (M)", 'https://amzn.to/3VTKSXo'],
+    ["AQUANEAT Aquarium Bio Sponge Filter Breeding Fry Betta Shrimp Nano Fish Tank (Middle up to 20Gal)", 'https://amzn.to/4mTK28f'],
+  ],
+  tier_29: [
+    ["hygger Aquarium Double Sponge Filter for Fresh Water and Salt-Water Fish Tank (M)", 'https://amzn.to/46XUzsV'],
+    ["Seachem Tidal Power Aquarium Filter - 35 Gallon Large Fish Tank Filter, black", 'https://amzn.to/3IUy1RL'],
+    ["Fluval C2 Power Filter, Fish Tank Filter for Aquariums up to 30 Gal.", 'https://amzn.to/4mSXsRP'],
+  ],
+  tier_40b: [
+    ["AQUANEAT Aquarium Bio Sponge Filter Breeding Fry Betta Shrimp Nano Fish Tank (Large up to 60Gal)", 'https://amzn.to/3KTUjUi'],
+    ["SeaChem Large Aquarium Fish Tank Filter, Tidal 55 Gallon (200 Liters) by Sicce", 'https://amzn.to/3VRpXV0'],
+    ["AquaClear 70 Power Filter, Fish Tank Filter for 40- to 70-Gallon Aquariums, Black", 'https://amzn.to/3IVD0BO'],
+  ],
+  tier_55: [
+    ["Aqueon QuietFlow 75 LED PRO Aquarium Fish Tank Power Filter For Up To 90 Gallon Aquariums", 'https://amzn.to/48hBMeC'],
+    ["Fluval 407 Perfomance Canister Filter - for Aquariums Up to 100 Gallons - Aquarium Canister Filter", 'https://amzn.to/47bXnUA'],
+    ["Marineland Penguin Bio-Wheel Power Filter, Multi-Stage Aquarium Filtration", 'https://amzn.to/4h0gsMT'],
+  ],
+  tier_75_plus: [
+    ["Fluval FX2 High Performance Canister Aquarium Filter - Multi-Stage Filtration, Built-in Powered Water Change System, and Basket-in-Basket Tray Design", 'https://amzn.to/48QPCEJ'],
+    ["Fluval 407 Perfomance Canister Filter - for Aquariums Up to 100 Gallons - Aquarium Canister Filter", 'https://amzn.to/3KBqqs4'],
+    ["SeaChem – Large Aquarium Fish Tank Filter, Tidal 110 Gallon (400 Liters) by Sicce", 'https://amzn.to/48gPNZP'],
+  ],
+};
+
+for (const width of [390, 768, 1280]) {
   test(`heater guidance and equipment bundles at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await gotoGear(page);
+    const errors = await gotoGear(page);
+    await expect(page.locator('.affiliate-disclosure')).toBeVisible();
+    await expect(page.locator('#ad-gear-top, #ad-gear-bundle')).toHaveCount(2);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://thetankguide.com/gear/');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index,follow');
+    await expect(page.locator('.bundle-subtitle')).toHaveText('Equipment picks and setup guidance for your tank size');
     const buttons = page.locator('.tier-btn');
     await expect(buttons).toHaveCount(6);
     for (const button of await buttons.all()) {
       await button.click();
       await expect(button).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('#heater-name')).toHaveText('No verified heater recommendation yet.');
+      const tier = await button.getAttribute('data-tier');
+      const [primary, ...alternatives] = productionFilters[tier!];
+      await expect(page.locator('#filter-name')).toHaveText(primary[0]);
+      await expect(page.locator('#filter-amazon')).toHaveAttribute('href', primary[1]);
+      await expect(page.locator('#filter-alts .alt-product__name')).toHaveText(alternatives.map(item => item[0]));
+      const links = page.locator('#filter-alts .btn-amazon');
+      await expect(links).toHaveCount(alternatives.length);
+      for (const [index, item] of alternatives.entries()) {
+        await expect(links.nth(index)).toHaveAttribute('href', item[1]);
+      }
+      const heater = page.locator('[data-category="heater"]');
+      await expect(page.locator('#heater-name')).toHaveText('Choosing the Right Aquarium Heater');
+      await expect(heater).toContainText('stable, warm water');
+      await expect(heater).toContainText('unplug the heater and let it cool');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
       await expect(page.locator('#heater-spec')).toBeEmpty();
       await expect(page.locator('[data-category="heater"] a, [data-category="temp-controller"] a')).toHaveCount(0);
       await expect(page.locator('#filter-amazon, #light-amazon')).toHaveCount(2);
@@ -170,7 +223,7 @@ for (const width of [390, 1280]) {
       await expect(page.locator('#light-name')).toHaveText(bundle.light);
     }
     await expect(page.locator('body')).not.toContainText(/Hygger 802|ITC-306|Hitop 300W|AQ136-500W|5 watts per gallon/i);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(errors).toEqual([]);
   });
 }
 

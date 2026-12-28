@@ -98,7 +98,7 @@ const FOOD_INTRO =
   "Feed small amounts 1–2× daily; aim for all food to be eaten within ~1–2 minutes. Rotate staples with protein treats and bottom-feeder wafers as appropriate. Reduce feeding when cycling or if ammonia/nitrite appear.";
 
 const TIPS = {
-  heaters: "Aquarium heater sizing depends on your tank’s size and shape, the water temperature you want, the coldest room temperature and whether your tank has a cover. Watts per gallon is only a rough starting point and can lead to the wrong size heater. Check the manufacturer’s sizing guide for your conditions and avoid oversizing your heater. Follow the installation instructions and check the water with a separate thermometer.",
+  heaters: "Aquarium heater sizing depends on your tank’s size and shape, the water temperature you want, the coldest room temperature and whether your tank has a cover. Watts per gallon is only a rough starting point and can lead to the wrong size heater. Check the manufacturer’s sizing guide for your conditions and avoid oversizing your heater. Follow the installation instructions and check the water with a separate thermometer. Unplug the heater before putting your hands in the aquarium and let it cool as directed by the manufacturer.",
   filters: [
     'Oversize your filter. A 40–60 gal filter on a 40-gal tank keeps water clearer. Keep biomedia; replace only mechanical floss.',
     '',
@@ -1168,7 +1168,7 @@ function buildHeaterBuckets(items = []) {
       minGallons: bucket.min,
       maxGallons: bucket.max,
       sort: bucket.sort,
-      placeholder: options.length ? '' : 'No verified heater recommendation yet. Check the manufacturer’s sizing guide for your conditions.'
+      placeholder: options.length ? '' : 'We’re verifying our heater recommendations. Many tropical fish need stable, warm water. Follow the manufacturer’s sizing guide for your conditions.'
     };
   });
 
@@ -1943,6 +1943,10 @@ function getBundleProducts(gear, category, rangeKey) {
 
 function selectBundleProducts(gear, category, rangeKey) {
   const items = getBundleProducts(gear, category, rangeKey);
+  // Filter bundles follow the published CSV order, including alternatives.
+  if (category === 'filters') {
+    return { primary: items[0] || null, alternatives: items.slice(1) };
+  }
   const primary = items.find(item => Number(item.priority) === 1)
     || (category === 'heaters' ? null : items[0] || null);
   const alternatives = primary ? items.filter(item =>
