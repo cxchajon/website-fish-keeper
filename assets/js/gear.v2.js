@@ -936,31 +936,6 @@
     return String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;' }[m]));
   }
 
-  function renderAddonCard(addon = {}){
-    if (!addon || addon.enabled === false) return null;
-    const title = String(addon.title || '').trim();
-    if (!title) return null;
-    const href = String(addon.amazonUrl || addon.href || '').trim();
-    const isHygger = isHyggerProduct(title);
-    const notes = String(addon.notes || '').trim();
-    const eyebrow = String(addon.eyebrow || 'Recommended add-on').trim() || 'Recommended add-on';
-    const hasValidHref = /^https?:\/\//i.test(href);
-    const amazonCta = hasValidHref
-      ? `<a href=\"${escapeHTML(href)}\" target=\"_blank\" rel=\"sponsored noopener noreferrer\" class=\"btn btn-amazon btn-amazon-affiliate btn-gear\" aria-label=\"Buy ${escapeHTML(title)} on Amazon\">Buy on Amazon</a>`
-      : '<button class=\"btn\" type=\"button\" aria-disabled=\"true\" title=\"Link coming soon\">Buy on Amazon</button>';
-    const hyggerCta = isHygger
-      ? `<a href=\"${HYGGER_URL}\" target=\"_blank\" rel=\"nofollow sponsored noopener\" class=\"btn-gear btn-gear--hygger hygger-btn\">Shop on Hygger</a>`
-      : '';
-    const card = el('div',{ class:'gear-addon' });
-    card.innerHTML = `
-      <p class=\"gear-addon__eyebrow\">${escapeHTML(eyebrow)}</p>
-      <h3 class=\"gear-addon__title\">${escapeHTML(title)}</h3>
-      ${notes ? `<p class=\"gear-addon__notes\">${escapeHTML(notes)}</p>` : ''}
-      <div class=\"gear-card__actions\">${amazonCta}${hyggerCta}</div>
-    `;
-    return card;
-  }
-
   const URL_PATTERN = /https?:\/\/\S+/gi;
 
   function stripUrls(text = ''){
@@ -2016,8 +1991,6 @@
     container.innerHTML = '';
     let blocks = [];
     if (kind === 'heaters') {
-      const addonCard = renderAddonCard(GEAR.heaters?.addon);
-      if (addonCard) container.appendChild(addonCard);
       const heaterBuckets = Array.isArray(GEAR.heaters?.buckets) ? GEAR.heaters.buckets : [];
       blocks = heaterBuckets
         .map((bucket, index) => renderHeaterBucket(bucket, index))
@@ -2917,7 +2890,7 @@
     waitForGearData()
       .then((gear) => {
         const bundleBuilder = typeof window.buildTankBundle === 'function' ? window.buildTankBundle : null;
-        const bundle = bundleBuilder ? bundleBuilder(tierId) : buildBundleFromGear(tier, gear);
+        const bundle = bundleBuilder ? bundleBuilder(tierId) : buildTankBundleForGear(tierId, gear);
 
         if (!bundle) {
           console.error('[Bundle] No bundle available for tier:', tierId);
@@ -2954,84 +2927,13 @@
       });
   }
 
-  function buildBundleFromGear(tier, gear) {
-    if (!tier || !gear) return null;
-    return {
-      tier,
-      heater: getPrimaryProduct(gear, 'heaters', tier.gallonRange),
-      heaterAlts: getAlternativeProducts(gear, 'heaters', tier.gallonRange),
-      filter: getPrimaryProduct(gear, 'filters', tier.gallonRange),
-      filterAlts: getAlternativeProducts(gear, 'filters', tier.gallonRange),
-      light: getPrimaryProduct(gear, 'lights', tier.lightRanges),
-      lightAlts: getAlternativeProducts(gear, 'lights', tier.lightRanges),
-      air: getPrimaryProduct(gear, 'air', null),
-      extras: getExtrasProducts(gear)
-    };
-  }
-
-  function getPrimaryProduct(gear, category, rangeKey) {
-    const products = getProductsForCategory(gear, category, rangeKey);
-    if (!products.length) return null;
-    return (
-      products.find((product) => Number(product.priority) === 1) ||
-      products[0]
-    );
-  }
-
-  function getAlternativeProducts(gear, category, rangeKey) {
-    const products = getProductsForCategory(gear, category, rangeKey);
-    return products.filter((product, index) => {
-      const priority = Number(product.priority);
-      return priority > 1 || (!product.priority && index > 0);
-    });
-  }
-
-  function getProductsForCategory(gear, category, rangeKey) {
-    if (!gear) return [];
-    if (category === 'heaters' && gear.heaters?.buckets) {
-      const bucket = gear.heaters.buckets.find((b) => b.id === rangeKey);
-      return bucket?.options || [];
-    }
-    if (category === 'filters' && gear.filters?.buckets) {
-      const bucket = gear.filters.buckets.find((b) => b.id === rangeKey);
-      return bucket?.options || [];
-    }
-    if (category === 'lights' && gear.lights?.ranges) {
-      const ranges = Array.isArray(rangeKey) ? rangeKey : [rangeKey];
-      for (const rk of ranges) {
-        const range = gear.lights.ranges.find((r) => r.id === rk);
-        if (range?.options?.length) return range.options;
-      }
-      return [];
-    }
-    if (category === 'air' && gear.air?.options) {
-      return gear.air.options;
-    }
-    return [];
-  }
-
-  function getExtrasProducts(gear) {
-    if (!gear?.extras?.accordions?.length) return [];
-    const extrasGroup = gear.extras.accordions[0];
-    if (!extrasGroup?.subgroups) return [];
-    const items = [];
-    extrasGroup.subgroups.forEach((subgroup) => {
-      (subgroup.items || []).forEach((item) => {
-        if (item.title) {
-          items.push(item);
-        }
-      });
-    });
-    return items;
-  }
-
   function renderBundle(bundle) {
     const tierNameEl = document.getElementById('bundle-tier-name');
     if (tierNameEl && bundle.tier) {
       tierNameEl.textContent = bundle.tier.label;
     }
 
-    renderProduct('heater', bundle.heater, bundle.heaterAlts, bundle.tier?.heaterSpec);
+    // The heater card contains safety guidance while product approvals are pending.
     renderProduct('filter', bundle.filter, bundle.filterAlts, bundle.tier?.filterSpec);
     renderProduct('light', bundle.light, bundle.lightAlts, null);
     renderProduct('air', bundle.air, [], null);
@@ -3123,7 +3025,6 @@
   function getProductFallbackNote(category, specOverride) {
     const sizeNote = specOverride ? ` This bundle targets ${specOverride}.` : '';
     const notes = {
-      heater: 'Compare the heater’s listed range with your water volume and verify the temperature with a separate thermometer.',
       filter: 'Compare the filter’s listed capacity and flow with your aquarium and livestock, then direct flow gently where needed.',
       light: 'Match the fixture length to the aquarium and adjust intensity and duration for the plants you keep.',
       air: 'Choose output for the air stones or sponge filters you run and use a check valve where back-siphoning is possible.'
